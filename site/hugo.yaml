@@ -1,0 +1,82 @@
+baseURL: https://pedalboard.github.io/pedalboard-build-guide/
+languageCode: en-us
+disableKinds: [taxonomy, term, RSS]
+title: Open Pedalboard — Build guide
+
+# The pages are the files in docs/build-guide, so they can be read on GitHub as well
+module:
+  imports:
+    - path: github.com/imfing/hextra
+  mounts:
+    - source: ../docs/build-guide/index.md
+      target: content/_index.md
+    - source: ../docs/build-guide/main-board
+      target: content/main-board
+    - source: ../docs/build-guide/display-board
+      target: content/display-board
+    - source: ../docs/build-guide/case
+      target: content/case
+    - source: ../docs/build-guide/software
+      target: content/software
+    - source: ../docs/build-guide/connector-jig
+      target: content/connector-jig
+    - source: ../docs/build-guide/open-points.md
+      target: content/open-points.md
+    - source: layouts
+      target: layouts
+
+cascade:
+  - type: docs
+  - target: { path: /main-board }
+    linkTitle: 1. Main board and sound card
+    weight: 1
+  - target: { path: /display-board }
+    linkTitle: 2. Display board
+    weight: 2
+  - target: { path: /case }
+    linkTitle: 3. Case and ground wire
+    weight: 3
+  - target: { path: /software }
+    linkTitle: 4. Software and test
+    weight: 4
+  - target: { path: /connector-jig }
+    linkTitle: Connector jig
+    weight: 5
+  - target: { path: /open-points }
+    linkTitle: Open points
+    weight: 6
+
+params:
+  description: "How to build the Open Pedalboard Kit v1"
+  navbar:
+    displayTitle: true
+    width: wide
+  page:
+    width: wide
+  theme:
+    default: system
+    displayToggle: false
+  footer:
+    displayCopyright: false
+    displayPoweredBy: false
+
+menu:
+  main:
+    - name: Main board
+      url: https://pedalboard.github.io/pedalboard-hw/latest/
+      weight: 10
+    - name: Display board
+      url: https://pedalboard.github.io/pedalboard-display/latest/
+      weight: 20
+    - name: Sound card
+      url: https://pedalboard.github.io/pedalboard-soundcard/latest/
+      weight: 30
+    - name: GitHub
+      url: https://github.com/pedalboard/pedalboard-build-guide
+      params:
+        icon: github
+      weight: 100
+    - name: Theme Toggle
+      weight: 110
+      params:
+        type: theme-toggle

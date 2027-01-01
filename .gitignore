@@ -1,0 +1,4 @@
+out/
+site/.hugo_build.lock
+site/resources/
+.mise.local.toml

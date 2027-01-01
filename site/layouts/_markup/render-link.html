@@ -1,0 +1,14 @@
+{{- /* Links to .md files work on GitHub and on the website. A wrong link stops the build. */ -}}
+{{- $url := urls.Parse .Destination -}}
+{{- $dest := .Destination -}}
+{{- $external := strings.HasPrefix .Destination "http" -}}
+{{- if and (not $external) (strings.HasSuffix $url.Path ".md") -}}
+  {{- with .PageInner.GetPage $url.Path -}}
+    {{- $dest = .RelPermalink -}}
+    {{- with $url.Fragment -}}{{- $dest = printf "%s#%s" $dest . -}}{{- end -}}
+  {{- else -}}
+    {{- errorf "Link not found: %s in %s" .Destination .Page.File.Path -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /* */ -}}
