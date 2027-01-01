@@ -18,3 +18,9 @@ The pages are in [docs/build-guide](docs/build-guide/index.md). The website is b
 Changes on `main` are published automatically.
 
 The pictures of the boards are made with KiCad from the board projects.
+
+## License
+
+The guide and its pictures are licensed under [CC BY-SA 4.0](LICENSE.txt): you may share, change and sell them, if you name the Open Pedalboard project, link to this repository, and share changed versions under the same license.
+
+The boards have their own license, see their repositories.
